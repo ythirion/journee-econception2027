@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useNav } from '@slidev/client'
+import { deckStyle } from './composables/deckStyle'
 const { currentPage, total, slides, isPrintMode } = useNav()
 const pct = computed(() => Math.round((currentPage.value / total.value) * 100))
 // La partie est héritée : dernière slide (jusqu'à la courante) qui déclare `part`
@@ -13,7 +14,11 @@ const part = computed(() => slides.value
 const darkLayouts = ['cover', 'statement', 'section']
 const isDark = computed(() => darkLayouts.includes(slides.value[currentPage.value - 1]?.meta?.layout))
 // À l'export, une slide `exportClean` sort sans la barre de progression
-const isHidden = computed(() => isPrintMode.value && slides.value[currentPage.value - 1]?.meta?.slide?.frontmatter?.exportClean)
+const isHidden = computed(() => {
+  const slide = slides.value[currentPage.value - 1]?.meta
+  // En style Jen, la couverture reprend la charte de la conf : pas de barre
+  return (deckStyle.value === 'jen' && slide?.layout === 'cover') || (isPrintMode.value && slide?.slide?.frontmatter?.exportClean)
+})
 </script>
 <template>
   <div v-if="!isHidden" class="gc-progress" :class="{ 'gc-dark': isDark }" role="status">

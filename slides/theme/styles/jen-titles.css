@@ -1,0 +1,23 @@
+/* Slides de titre (statement, section) en style Jen : fond menthe, texte indigo, grand rond crème */
+html.style-jen .gc-dark{--bg:#99F9D1;--fg:#2A0399;--muted:#2A0399;--line:#2A0399;--accent:#2A0399;--hl:#FBF8EE;--onhl:#2A0399}
+
+/* Étiquette façon « e-annotation » du site : petites capitales suivies d'un trait */
+html.style-jen :is(.gc-statement,.gc-section) :is(.eyebrow,.kicker){
+  display:flex;align-items:center;gap:16px;
+  font-family:var(--font);font-size:16px;font-weight:400;text-transform:uppercase;letter-spacing:.06em;
+  border:0;padding:0;margin-bottom:20px
+}
+html.style-jen :is(.gc-statement,.gc-section) :is(.eyebrow,.kicker)::after{
+  content:"";width:160px;border-bottom:2px solid currentColor
+}
+/* Le kicker est dans un paragraphe : pas de bordure gauche héritée des sections */
+html.style-jen .gc-section p:has(> .kicker){border-left:0;padding-left:0}
+
+/* Grand rond crème en arrière-plan, repris des formes rondes du site */
+html.style-jen :is(.gc-statement,.gc-section){overflow:hidden;isolation:isolate}
+html.style-jen :is(.gc-statement,.gc-section)::before{
+  content:"";position:absolute;width:560px;height:560px;right:-140px;bottom:-200px;border-radius:50%;background:#FBF8EE;z-index:-1
+}
+
+/* Numéro de partie dans un rond indigo, comme les pastilles du site */
+html.style-jen .gc-section .num-box{border-radius:50%;background:#2A0399;color:#99F9D1}

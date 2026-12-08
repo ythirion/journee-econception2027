@@ -15,6 +15,7 @@ download: https://ythirion.github.io/journee-econception2027/green-craft-journee
 exportFilename: green-craft-journee-econception-2027
 layout: cover
 eyebrow: Journée de l'écoconception numérique 2027
+date: 9 mars 2027
 author: Yoan Thirion
 image: /logo.webp
 alt: Logo Green Craft, un avatar aux jumelles caché dans un buisson, un geai bleu posé sur les jumelles
