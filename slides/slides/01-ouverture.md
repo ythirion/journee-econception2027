@@ -25,7 +25,12 @@ part: Ouverture
 
 ---
 
-<a class="inspiration" href="/Une vie sur notre planète.webp" target="_blank">
+<script setup>
+// Lien vers un fichier de public/ : Vite ne préfixe pas les href, on ajoute la base (GitHub Pages sert sous /<repo>/)
+const base = import.meta.env.BASE_URL
+</script>
+
+<a class="inspiration" :href="`${base}une-vie-sur-notre-planete.webp`" target="_blank">
   <img src="/une-vie-sur-notre-planete-mini.webp" alt="Mon infographie du film « Une vie sur notre planète » de David Attenborough" width="440" height="1100">
   <span>Une vie sur notre planète</span>
 </a>
@@ -106,6 +111,8 @@ onSlideLeave(() => {
 <div class="measure">
 
 <figure class="case__video">
+  <!-- À l'export PDF, Chromium fige la vidéo sur sa première image : on affiche l'aperçu à la place (voir .case__print) -->
+  <img class="case__print" loading="lazy" src="/ecoindex-youtube.webp" alt="Page d'accueil de YouTube mesurée : 3,9 Mo, 125 requêtes, 1 403 éléments, note EcoIndex F" width="1280" height="720">
   <video ref="demo" src="/ecoindex-demo.webm" poster="/ecoindex-youtube.webp" controls muted playsinline preload="none" width="1280" height="720" aria-label="Mesure de la page d'accueil de YouTube : les compteurs de poids, de requêtes et d'éléments montent pendant le chargement, note finale F"></video>
 </figure>
 

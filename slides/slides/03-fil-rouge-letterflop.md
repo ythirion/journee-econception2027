@@ -47,6 +47,8 @@ Un clone de <a href="https://letterboxd.com">Letterboxd</a>, le journal de films
 </div>
 
 <figure class="case__video">
+  <!-- À l'export PDF, Chromium fige la vidéo sur sa première image : on affiche l'aperçu à la place (voir .case__print) -->
+  <img class="case__print" loading="lazy" src="/letterflop.webp" alt="Letterflop : recherche d'un film" width="1280" height="720">
   <video ref="demo" src="/letterflop-demo.webm" poster="/letterflop.webp" controls muted playsinline preload="none" width="1280" height="720" aria-label="Démo de Letterflop : recherche d'un film, fiche, notation puis historique"></video>
 </figure>
 
